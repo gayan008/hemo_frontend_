@@ -1,43 +1,39 @@
 import React, { useState } from "react";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
-import { useNavigate } from "react-router-dom";
-import "../project_styles/donatepage.css";
+import { Link, useNavigate } from "react-router-dom";
+import "../hemo.css";
+
+function HemoLogoSVG({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+      <defs>
+        <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e63946" />
+          <stop offset="100%" stopColor="#9b111e" />
+        </linearGradient>
+      </defs>
+      <path d="M20 3C20 3 7 16.5 7 25.5C7 32.9 12.9 39 20 39C27.1 39 33 32.9 33 25.5C33 16.5 20 3 20 3Z" fill="url(#hg2)" />
+      <path d="M14 18.5L14 30M14 24L26 24M26 18.5L26 30" stroke="rgba(255,255,255,0.93)" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Register() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    full_name: "",
-    email: "",
-    password: "",
-    phone: "",
-    blood_group: "",
-    city: "",
-    role: "donor"
+    full_name: "", email: "", password: "",
+    phone: "", blood_group: "", city: "", role: "donor"
   });
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [id]: value
-    }));
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.id]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setErrorMsg("");
-    setSuccessMsg("");
+    setErrorMsg(""); setSuccessMsg("");
     try {
       const response = await fetch("http://localhost:5000/users/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       });
       const data = await response.json();
@@ -53,107 +49,114 @@ export default function Register() {
   };
 
   return (
-    <div className="background-from-pages formpages">
-      <div className="class1 col-md-20 col-12 p-5" style={{ minHeight: "80vh" }}>
-        <h1 style={{ color: "white", fontSize: 50 }} className="pt-5">
-          Register
-        </h1>
-        <br />
-        {errorMsg && <p style={{ color: "red" }}>{errorMsg}</p>}
-        {successMsg && <p style={{ color: "lightgreen" }}>{successMsg}</p>}
-        <Form onSubmit={handleSubmit}>
-          <Row>
-            <Col className="col-md-6 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Full Name</Form.Label>
-              <Form.Control
-                type="text"
-                id="full_name"
-                required
-                placeholder="Enter your Full Name"
-                value={formData.full_name}
-                onChange={handleChange}
+    <div className="hemo-form-wrap page-content">
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-1" />
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-2" />
+      
+      <div className="hemo-form-card hemo-form-card-wide" data-aos="fade-up" data-aos-duration="1000">
+        <Link to="/" className="hemo-form-logo">
+          <HemoLogoSVG size={32} />
+          <span className="hemo-logotype">Hemo</span>
+        </Link>
+        <div className="hemo-form-header">
+          <h1 className="hemo-form-title">Join the Network</h1>
+          <p className="hemo-form-sub">Create your account to start donating or requesting blood.</p>
+        </div>
+        
+        {errorMsg && <div className="hemo-msg-error">{errorMsg}</div>}
+        {successMsg && <div className="hemo-msg-success">{successMsg}</div>}
+        
+        <form onSubmit={handleSubmit} className="hemo-modern-form">
+          <div className="hemo-form-row">
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="full_name">Full Name *</label>
+              <input 
+                type="text" id="full_name" className="hemo-input" 
+                placeholder="Enter Full Name" required
+                value={formData.full_name} onChange={handleChange}
               />
-            </Col>
-            <Col className="col-md-6 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Email</Form.Label>
-              <Form.Control
-                type="email"
-                id="email"
-                required
-                placeholder="Enter your Email"
-                value={formData.email}
-                onChange={handleChange}
+            </div>
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="email">Email Address *</label>
+              <input 
+                type="email" id="email" className="hemo-input" 
+                placeholder="Enter Email" required
+                value={formData.email} onChange={handleChange}
               />
-            </Col>
-          </Row>
-          <Row>
-            <Col className="col-md-6 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Password</Form.Label>
-              <Form.Control
-                type="password"
-                id="password"
-                required
-                placeholder="Enter a strong Password"
-                value={formData.password}
-                onChange={handleChange}
-              />
-            </Col>
-            <Col className="col-md-6 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Phone</Form.Label>
-              <Form.Control
-                type="text"
-                id="phone"
-                placeholder="Enter Phone Number"
-                value={formData.phone}
-                onChange={handleChange}
-              />
-            </Col>
-          </Row>
-          <Row>
-            <Col className="col-md-4 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Blood Group</Form.Label>
-              <Form.Select id="blood_group" value={formData.blood_group} onChange={handleChange}>
-                <option value="">Select Blood Group</option>
-                <option value="A+">A+</option>
-                <option value="A-">A-</option>
-                <option value="B+">B+</option>
-                <option value="B-">B-</option>
-                <option value="O+">O+</option>
-                <option value="O-">O-</option>
-                <option value="AB+">AB+</option>
-                <option value="AB-">AB-</option>
-              </Form.Select>
-            </Col>
-            <Col className="col-md-4 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>City</Form.Label>
-              <Form.Control
-                type="text"
-                id="city"
-                placeholder="Enter your City"
-                value={formData.city}
-                onChange={handleChange}
-              />
-            </Col>
-            <Col className="col-md-4 col-12 pb-3">
-              <Form.Label style={{ color: "white" }}>Role</Form.Label>
-              <Form.Select id="role" value={formData.role} onChange={handleChange}>
-                <option value="donor">Donor</option>
-                <option value="patient">Patient</option>
-                <option value="doctor">Doctor</option>
-              </Form.Select>
-            </Col>
-          </Row>
-          <br />
-          <div>
-            <center>
-              <Button type="submit" variant="primary">
-                Register
-              </Button>
-            </center>
+            </div>
           </div>
-        </Form>
+          
+          <div className="hemo-form-row">
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="password">Secure Password *</label>
+              <input 
+                type="password" id="password" className="hemo-input" 
+                placeholder="Secure Password" required
+                value={formData.password} onChange={handleChange}
+              />
+            </div>
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="phone">Phone Number</label>
+              <input 
+                type="text" id="phone" className="hemo-input" 
+                placeholder="Phone Number" required
+                value={formData.phone} onChange={handleChange}
+              />
+            </div>
+          </div>
+          
+          <div className="hemo-form-row">
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="blood_group">Blood Group</label>
+              <div className="hemo-select-wrapper">
+                <select id="blood_group" className="hemo-input hemo-select" required value={formData.blood_group} onChange={handleChange}>
+                  <option value="" disabled>Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+            </div>
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="city">City of Residence *</label>
+              <input 
+                type="text" id="city" className="hemo-input" 
+                placeholder="Your City" required
+                value={formData.city} onChange={handleChange}
+              />
+            </div>
+            <div className="hemo-field">
+              <label className="hemo-label" htmlFor="role">Account Type *</label>
+              <div className="hemo-select-wrapper">
+                <select id="role" className="hemo-input hemo-select" required value={formData.role} onChange={handleChange}>
+                  <option value="donor">I want to be a Donor</option>
+                  <option value="patient">I am a Patient</option>
+                  <option value="doctor">I am a Medical Doctor</option>
+                  <option value="admin">Administrator</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div className="hemo-info-box" data-aos="fade-up" data-aos-delay="200" style={{ margin: "1.5rem 0" }}>
+            🛡️ <strong>Secure Registration.</strong> By registering, you are entering a secure, HIPAA-compliant platform directly interacting with the Hemo database scheme.
+          </div>
+
+          <button type="submit" className="hemo-form-submit" data-aos="fade-up" data-aos-delay="300">
+            🚀 Create Free Account
+          </button>
+        </form>
+        
+        <div className="hemo-form-divider">OR</div>
+        <div className="hemo-form-link">
+          Already a member? <Link to="/login">Sign In</Link>
+        </div>
       </div>
-      <br />
     </div>
   );
 }

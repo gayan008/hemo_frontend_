@@ -1,34 +1,35 @@
 import React, { useState } from "react";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
-import { useNavigate } from "react-router-dom";
-import "../project_styles/donatepage.css";
+import { Link, useNavigate } from "react-router-dom";
+import "../hemo.css";
+
+function HemoLogoSVG({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+      <defs>
+        <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e63946" />
+          <stop offset="100%" stopColor="#9b111e" />
+        </linearGradient>
+      </defs>
+      <path d="M20 3C20 3 7 16.5 7 25.5C7 32.9 12.9 39 20 39C27.1 39 33 32.9 33 25.5C33 16.5 20 3 20 3Z" fill="url(#hg2)" />
+      <path d="M14 18.5L14 30M14 24L26 24M26 18.5L26 30" stroke="rgba(255,255,255,0.93)" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Login() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [id]: value
-    }));
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.id]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     try {
       const response = await fetch("http://localhost:5000/users/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       });
       const data = await response.json();
@@ -45,44 +46,50 @@ export default function Login() {
   };
 
   return (
-    <div className="background-from-pages formpages" style={{ height: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div className="class1 col-md-6 col-12 p-5" style={{ borderRadius: "10px" }}>
-        <h1 style={{ color: "white", fontSize: 40, textAlign: "center" }} className="pb-3">
-          Login
-        </h1>
-        {errorMsg && <p style={{ color: "red", textAlign: "center" }}>{errorMsg}</p>}
-        <Form onSubmit={handleSubmit}>
-          <Form.Group className="pb-3">
-            <Form.Label style={{ color: "white" }}>Email</Form.Label>
-            <Form.Control
-              type="email"
-              id="email"
-              required
-              placeholder="Enter your Email"
-              value={formData.email}
-              onChange={handleChange}
+    <div className="hemo-form-wrap page-content">
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-1" />
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-2" />
+      
+      <div className="hemo-form-card" data-aos="fade-up" data-aos-duration="1000">
+        <Link to="/" className="hemo-form-logo">
+          <HemoLogoSVG size={32} />
+          <span className="hemo-logotype">Hemo</span>
+        </Link>
+        <div className="hemo-form-header">
+          <h1 className="hemo-form-title">Welcome Back</h1>
+          <p className="hemo-form-sub">Login to your account to manage your requests and donations.</p>
+        </div>
+        
+        {errorMsg && <div className="hemo-msg-error">{errorMsg}</div>}
+        
+        <form onSubmit={handleSubmit} className="hemo-modern-form">
+          <div className="hemo-field">
+            <label className="hemo-label" htmlFor="email">Email Address *</label>
+            <input 
+              type="email" id="email" className="hemo-input" 
+              placeholder="Enter your email" required
+              value={formData.email} onChange={handleChange}
             />
-          </Form.Group>
-          <Form.Group className="pb-4">
-            <Form.Label style={{ color: "white" }}>Password</Form.Label>
-            <Form.Control
-              type="password"
-              id="password"
-              required
-              placeholder="Enter your Password"
-              value={formData.password}
-              onChange={handleChange}
-            />
-          </Form.Group>
-          <div className="text-center">
-            <Button type="submit" variant="primary" size="lg" style={{ width: "100%" }}>
-              Login
-            </Button>
-            <p style={{ color: "white", marginTop: "15px" }}>
-              Don't have an account? <a href="/register" style={{ color: "#0d6efd" }}>Register here</a>
-            </p>
           </div>
-        </Form>
+          
+          <div className="hemo-field">
+            <label className="hemo-label" htmlFor="password">Secure Password *</label>
+            <input 
+              type="password" id="password" className="hemo-input" 
+              placeholder="Enter your password" required
+              value={formData.password} onChange={handleChange}
+            />
+          </div>
+          
+          <button type="submit" className="hemo-form-submit" data-aos="fade-up" data-aos-delay="200">
+            Secure Login
+          </button>
+        </form>
+        
+        <div className="hemo-form-divider">OR</div>
+        <div className="hemo-form-link">
+          Don't have an account? <Link to="/register">Create Account</Link>
+        </div>
       </div>
     </div>
   );

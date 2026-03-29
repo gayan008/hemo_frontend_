@@ -11,7 +11,25 @@ import RequestNew from "./Main/RequestPage";
 import Register from "./Main/Register";
 import Login from "./Main/Login";
 import "./App.css";
-// import { donation_js } from "./project_scripts/donation_db";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+function Preloader() {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  if (!loading) return null;
+  return (
+    <div className="hemo-preloader">
+      <div className="hemo-preloader-spinner"></div>
+      <div className="hemo-preloader-text">Loading Hemo</div>
+    </div>
+  );
+}
+
 export default function App() {
   // useEffect(() => {
   //   const head = document.querySelector("head");
@@ -42,9 +60,20 @@ export default function App() {
       setNavToggle((navtoggle) => true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path_location.pathname]);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 50,
+    });
   }, []);
+
   return (
     <div>
+      <Preloader />
       {navtoggle ? <Navbar /> : <></>}
       <ScrollToTop />
       <Routes>

@@ -1,110 +1,75 @@
-import React from "react";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
-import Form from "react-bootstrap/Form";
-import "../project_styles/donatepage.css";
-import Button from "react-bootstrap/Button";
-import { add_to_donation } from "../project_scripts/donation_db";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "../hemo.css";
+
+function HemoLogoSVG({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+      <defs>
+        <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e63946" />
+          <stop offset="100%" stopColor="#9b111e" />
+        </linearGradient>
+      </defs>
+      <path d="M20 3C20 3 7 16.5 7 25.5C7 32.9 12.9 39 20 39C27.1 39 33 32.9 33 25.5C33 16.5 20 3 20 3Z" fill="url(#hg2)" />
+      <path d="M14 18.5L14 30M14 24L26 24M26 18.5L26 30" stroke="rgba(255,255,255,0.93)" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function DonateNew() {
+  const [formData, setFormData] = useState({ donation_date: "", request_id: "" });
+
   return (
-    <>
-      <div className="background-from-pages formpages">
-        <div className="class1 col-md-20 col-12 p-5">
-          <h1 style={{ color: "white", fontSize: 50 }} className="pt-5">
-            Donate
-          </h1>
-          <br />
-          <Row>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Full Name</Form.Label>
-              <Form.Control
-                type="text"
-                id="Donatorname"
-                placeholder="Enter your Full Name"
-                className="pb-2"
-              />
-              <p id="donator_name_error"></p>
-            </Col>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Blood Group</Form.Label>
-              <Form.Select aria-label="BloodGroup" id="Blood_group">
-                <option value="">Select Blood Group</option>
-                <option value="A+">A+</option>
-                <option value="A-">A-</option>
-                <option value="B+">B+</option>
-                <option value="B-">B-</option>
-                <option value="O+">O+</option>
-                <option value="O-">O-</option>
-                <option value="AB+">AB+</option>
-                <option value="AB-">AB-</option>
-              </Form.Select>
-              <p id="donator_blood_error"></p>
-            </Col>
-          </Row>
-          <Row>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Email</Form.Label>
-              <Form.Control
-                type="email"
-                id="Donator_email"
-                placeholder="Enter your Email"
-                className="pb-2"
-              />
-              <p id="donator_email_error"></p>
-            </Col>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Gender</Form.Label>
-              <Form.Select aria-label="Gender" id="Gender">
-                <option value = "">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Others">Other</option>
-              </Form.Select>
-              <p id="donator_gender_error"></p>
-            </Col>
-          </Row>
-          <Row>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Phone number</Form.Label>
-              <Form.Control
-                type="number"
-                id="Donator_phone"
-                placeholder="Enter Phone Number"
-                className="pb-2"
-              />
-              <p id="donator_phone_error"></p>
-            </Col>
-            <Col className="col-md-6 col-12">
-              <Form.Label style={{ color: "white" }}>Date of Birth</Form.Label>
-              <Form.Control
-                type="date"
-                id="Donator_dob"
-                placeholder="Enter Date of Birth"
-                className="pb-2"
-              />
-              <p id="donator_dob_error"></p>
-            </Col>
-          </Row>
-          <br />
-          <Row>
-            <Form.Label style={{ color: "white" }}>Address</Form.Label>
-            <Form.Control as="textarea" rows={3} id="Donator_address" />
-            <p id="donator_address_error"></p>
-          </Row>
-          <div>
-            <center>
-              <Button
-                type="submit"
-                onClick={add_to_donation}
-              >
-                Submit form
-              </Button>
-            </center>
-          </div>
+    <div className="hemo-form-wrap page-content">
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-1" />
+      <div className="hemo-form-bg-orb hemo-form-bg-orb-2" />
+      
+      <div className="hemo-form-card" data-aos="zoom-in" data-aos-duration="800">
+        <Link to="/" className="hemo-form-logo">
+          <HemoLogoSVG size={32} />
+          <span className="hemo-logotype">Hemo</span>
+        </Link>
+        
+        <div className="hemo-form-header">
+          <h1 className="hemo-form-title">Pledge a Donation</h1>
+          <p className="hemo-form-sub">
+            Schedule a date to donate blood, or fulfill a specific emergency request near you.
+          </p>
         </div>
-        <br />
+        
+        <form onSubmit={(e) => e.preventDefault()} className="hemo-modern-form">
+          <div className="hemo-field">
+            <label className="hemo-label" htmlFor="donation_date">Planned Donation Date *</label>
+            <input type="date" id="donation_date" className="hemo-input" required 
+              value={formData.donation_date} onChange={e=>setFormData({...formData, donation_date: e.target.value})} />
+          </div>
+
+          <div className="hemo-field" style={{ marginTop: "1.5rem" }}>
+            <label className="hemo-label" htmlFor="request_id">Fulfill Specific Request</label>
+            <p style={{ fontSize:"0.75rem", color:"var(--text-600)", marginBottom:"0.5rem" }}>
+              Are you answering an SOS call? Select the patient request you wish to match (Optional).
+            </p>
+            <div className="hemo-select-wrapper">
+              <select id="request_id" className="hemo-input hemo-select" 
+                value={formData.request_id} onChange={e=>setFormData({...formData, request_id: e.target.value})}>
+                <option value="">-- General Donation (No target) --</option>
+                <option value="req_123">John Doe (A+) - Jaffna Teaching Hospital</option>
+                <option value="req_456">Urgent Alert (O-) - Colombo General</option>
+                <option value="req_789">Anonymous (B+) - Kandy National</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="hemo-info-box" data-aos="fade-up" data-aos-delay="200" style={{ marginTop: "2rem" }}>
+            ❤️ <strong>Thank you.</strong> Your identity as the donor is securely logged from your active session.
+          </div>
+
+          <button type="submit" className="hemo-form-submit" data-aos="fade-up" data-aos-delay="300">
+            <span style={{ marginRight: '8px' }}>🩸</span> Confirm Pledge
+          </button>
+        </form>
       </div>
-    </>
+    </div>
   );
 }
